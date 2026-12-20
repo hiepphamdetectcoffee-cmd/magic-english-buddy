@@ -3,9 +3,13 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// Deployment path: GitHub Pages serves the app under /magic-english-buddy/,
+// while a root-hosted deployment needs '/'. Override with VITE_APP_BASE=/ .
+const base = process.env.VITE_APP_BASE || '/magic-english-buddy/';
+
 export default defineConfig(() => {
   return {
-    base: '/magic-english-buddy/',
+    base,
     server: {
       port: 3000,
       host: '0.0.0.0',
@@ -31,8 +35,8 @@ export default defineConfig(() => {
           background_color: '#f8f7f4',
           display: 'standalone',
           orientation: 'any',
-          start_url: '/magic-english-buddy/',
-          scope: '/magic-english-buddy/',
+          start_url: base,
+          scope: base,
           icons: [
             {
               src: 'pwa-192x192.png',

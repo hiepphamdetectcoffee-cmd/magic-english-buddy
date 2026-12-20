@@ -92,7 +92,7 @@ export const router = createBrowserRouter(
     },
   ] }],
   {
-    basename: '/magic-english-buddy',
+    basename: import.meta.env.BASE_URL.replace(/\/+$/, '') || '/',
   }
 );
 

@@ -129,7 +129,7 @@ const SettingsPage: React.FC = () => {
       localStorage.removeItem('magic-english-storage');
       localStorage.removeItem('magic_english_data_initialized');
       localStorage.removeItem('map_swipe_hint');
-      window.location.assign('/magic-english-buddy/onboarding');
+      window.location.assign(`${import.meta.env.BASE_URL}onboarding`);
     } catch (error) {
       console.error('清除数据失败:', error);
       setIsClearing(false);

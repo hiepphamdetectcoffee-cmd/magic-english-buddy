@@ -132,7 +132,7 @@ pnpm preview --host 127.0.0.1 --port 4174
 
 预览地址：<http://127.0.0.1:4174/magic-english-buddy/>。开发模式未启用 Service Worker，请使用生产构建预览验证 PWA 与离线行为。
 
-部署产物为 `dist/`，默认基础路径为 `/magic-english-buddy/`。更改部署路径时，需要同步调整 `vite.config.ts` 中的 `base`、PWA `start_url` / `scope` 与 `src/router.tsx` 的 `basename`。
+部署产物为 `dist/`，默认基础路径为 `/magic-english-buddy/`。部署到根路径时用 `VITE_APP_BASE=/ pnpm build`；PWA 的 `start_url` / `scope` 与 `src/router.tsx` 的 `basename` 会自动跟随该值。
 
 ### 检查与测试
 
